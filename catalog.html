@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог - LADA Parts</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --accent-color: #dc2626;
+            --secondary-color: #6b7280;
+            --light-bg: #f8fafc;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: #1f2937;
+            background: var(--light-bg);
+        }
+        .navbar { background-color: var(--primary-color); box-shadow: 0 4px 6px rgba(0,0,0,0.1); padding: 1rem 0; }
+        .navbar-brand {
+            font-size: 1.5rem; font-weight: 700; color: white !important; display: flex; align-items: center; gap: 0.5rem;
+        }
+        .navbar-brand i { color: var(--accent-color); font-size: 1.8rem; }
+        .navbar-nav .nav-link { color: rgba(255,255,255,0.85) !important; font-weight: 500; margin: 0 0.5rem; transition: all 0.3s; padding:0.5rem 1rem; }
+        .navbar-nav .nav-link:hover,.navbar-nav .nav-link.active{color:white!important;background:rgba(255,255,255,0.1);border-radius:0.375rem;}
+        .catalog-header {
+            background: linear-gradient(135deg,var(--primary-color) 0%,#1e40af 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        .catalog-header h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .filter-section { padding: 2rem 0; background: white; margin-bottom: 2rem; border-radius: 0.5rem; }
+        .filter-btn { 
+            margin: 0.25rem; padding: 0.75rem 1.5rem; border: 2px solid var(--primary-color); 
+            background: white; color: var(--primary-color); border-radius: 0.5rem; 
+            font-weight: 500; cursor: pointer; transition: all 0.3s;
+        }
+        .filter-btn:hover, .filter-btn.active { 
+            background: var(--primary-color); color: white; transform: translateY(-2px);
+        }
+        .product-card {
+            background: white; border-radius: 0.75rem; padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: all 0.3s;
+            margin-bottom: 1.5rem; height: 100%;
+        }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 8px 16px rgba(0,0,0,0.15); }
+        .product-name { font-size: 1.125rem; font-weight: 600; color: var(--primary-color); margin-bottom: 0.5rem; }
+        .product-article { color: var(--secondary-color); font-size: 0.875rem; margin-bottom: 0.5rem; }
+        .product-compatibility { color: var(--accent-color); font-size: 0.875rem; font-weight: 500; margin-bottom: 0.75rem; }
+        .product-price { font-size: 1.5rem; font-weight: 700; color: var(--primary-color); margin-bottom: 1rem; }
+        .btn-cart { 
+            background: var(--accent-color); color: white; font-weight: 600; 
+            padding: 0.75rem 1.5rem; border: none; border-radius: 0.5rem; 
+            transition: all 0.3s; width: 100%;
+        }
+        .btn-cart:hover { background: #b91c1c; transform: scale(1.05); }
+        footer { background:#1f2937; color:white; padding:3rem 0 1rem; margin-top: 3rem; }
+        footer h5 { color:var(--accent-color); margin-bottom:1rem; }
+        footer a { color:rgba(255,255,255,0.7); text-decoration:none; transition: color 0.3s; }
+        footer a:hover {color:white;}
+        @media(max-width:768px){.catalog-header h1{font-size:2rem;}}
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-car-front-fill"></i>
+                LADA Parts
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="catalog.html">Каталог</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contacts.html">Контакты</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="catalog-header">
+        <div class="container">
+            <h1>Каталог автозапчастей</h1>
+            <p>Выберите категорию для просмотра товаров</p>
+        </div>
+    </div>
+    <div class="container py-4">
+        <div class="filter-section">
+            <div class="text-center">
+                <button class="filter-btn active" data-category="all">Все категории</button>
+                <button class="filter-btn" data-category="engine">Двигатель</button>
+                <button class="filter-btn" data-category="brakes">Тормозная система</button>
+                <button class="filter-btn" data-category="suspension">Подвеска и рулевое</button>
+                <button class="filter-btn" data-category="body">Кузовные детали</button>
+                <button class="filter-btn" data-category="electric">Электрика</button>
+                <button class="filter-btn" data-category="fluids">Расходные материалы</button>
+            </div>
+        </div>
+        <div class="row" id="products-container">
+            <!-- Двигатель -->
+            <div class="col-md-6 col-lg-4 product-item" data-category="engine">
+                <div class="product-card">
+                    <div class="product-name">Ремень ГРМ Gates</div>
+                    <div class="product-article">Артикул: 5670XS</div>
+                    <div class="product-compatibility">Vesta, Granta, XRAY</div>
+                    <div class="product-price">2 890 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Ремень ГРМ Gates')">В корзину</button>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 product-item" data-category="engine">
+                <div class="product-card">
+                    <div class="product-name">Фильтр масляный</div>
+                    <div class="product-article">Артикул: 21080101200582</div>
+                    <div class="product-compatibility">Все модели LADA</div>
+                    <div class="product-price">490 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Фильтр масляный')">В корзину</button>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 product-item" data-category="engine">
+                <div class="product-card">
+                    <div class="product-name">Фильтр воздушный</div>
+                    <div class="product-article">Артикул: 21120110908006</div>
+                    <div class="product-compatibility">Granta, Vesta, Largus</div>
+                    <div class="product-price">546 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Фильтр воздушный')">В корзину</button>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 product-item" data-category="engine">
+                <div class="product-card">
+                    <div class="product-name">Свечи зажигания (комплект)</div>
+                    <div class="product-article">Артикул: 1625935480</div>
+                    <div class="product-compatibility">16-кл. двигатели</div>
+                    <div class="product-price">1 065 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Свечи зажигания')">В корзину</button>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 product-item" data-category="engine">
+                <div class="product-card">
+                    <div class="product-name">Помпа охлаждения</div>
+                    <div class="product-article">Артикул: 21179-1307010</div>
+                    <div class="product-compatibility">Vesta 1.8л</div>
+                    <div class="product-price">3 200 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Помпа охлаждения')">В корзину</button>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 product-item" data-category="engine">
+                <div class="product-card">
+                    <div class="product-name">Катушка зажигания ELDOR</div>
+                    <div class="product-article">Артикул: 8200733842</div>
+                    <div class="product-compatibility">Vesta, XRAY 16V</div>
+                    <div class="product-price">1 940 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Катушка зажигания')">В корзину</button>
+                </div>
+            </div>
+            <!-- Тормозная система -->
+            <div class="col-md-6 col-lg-4 product-item" data-category="brakes">
+                <div class="product-card">
+                    <div class="product-name">Колодки тормозные передние</div>
+                    <div class="product-article">Артикул: 21920350180083</div>
+                    <div class="product-compatibility">Granta II 2018-2025</div>
+                    <div class="product-price">1 680 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Колодки передние')">В корзину</button>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 product-item" data-category="brakes">
+                <div class="product-card">
+                    <div class="product-name">Диск тормозной передний</div>
+                    <div class="product-article">Артикул: 6001547737</div>
+                    <div class="product-compatibility">Vesta, XRAY, Largus</div>
+                    <div class="product-price">3 511 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Диск тормозной')">В корзину</button>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 product-item" data-category="brakes">
+                <div class="product-card">
+                    <div class="product-name">Ремкомплект суппорта заднего</div>
+                    <div class="product-article">Артикул: FRENKIT</div>
+                    <div class="product-compatibility">Vesta, XRAY</div>
+                    <div class="product-price">1 348 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Ремкомплект суппорта')">В корзину</button>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 product-item" data-category="brakes">
+                <div class="product-card">
+                    <div class="product-name">Колодки тормозные задние</div>
+                    <div class="product-article">Артикул: 21920-3502090</div>
+                    <div class="product-compatibility">Largus, Granta</div>
+                    <div class="product-price">1 450 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Колодки задние')">В корзину</button>
+                </div>
+            </div>
+            <!-- Подвеска и рулевое -->
+            <div class="col-md-6 col-lg-4 product-item" data-category="suspension">
+                <div class="product-card">
+                    <div class="product-name">Шаровая опора ТРЕК</div>
+                    <div class="product-article">Артикул: TRACK-CH</div>
+                    <div class="product-compatibility">XRAY, Largus</div>
+                    <div class="product-price">890 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Шаровая опора')">В корзину</button>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 product-item" data-category="suspension">
+                <div class="product-card">
+                    <div class="product-name">Стойка стабилизатора</div>
+                    <div class="product-article">Артикул: 21906-2906050</div>
+                    <div class="product-compatibility">Vesta, XRAY</div>
+                    <div class="product-price">450 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Стойка стабилизатора')">В корзину</button>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 product-item" data-category="suspension">
+                <div class="product-card">
+                    <div class="product-name">Опора пружины задняя</div>
+                    <div class="product-article">Артикул: СЭВИ</div>
+                    <div class="product-compatibility">Largus, XRAY</div>
+                    <div class="product-price">349 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Опора пружины')">В корзину</button>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 product-item" data-category="suspension">
+                <div class="product-card">
+                    <div class="product-name">Рулевой наконечник</div>
+                    <div class="product-article">Артикул: 2190-3003060</div>
+                    <div class="product-compatibility">Granta, Kalina</div>
+                    <div class="product-price">720 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Рулевой наконечник')">В корзину</button>
+                </div>
+            </div>
+            <!-- Кузовные детали -->
+            <div class="col-md-6 col-lg-4 product-item" data-category="body">
+                <div class="product-card">
+                    <div class="product-name">Бампер передний Granta FL</div>
+                    <div class="product-article">Артикул: 8450103744</div>
+                    <div class="product-compatibility">Granta 2018-2025</div>
+                    <div class="product-price">8 450 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Бампер передний')">В корзину</button>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 product-item" data-category="body">
+                <div class="product-card">
+                    <div class="product-name">Бампер задний Granta</div>
+                    <div class="product-article">Артикул: 8450103788</div>
+                    <div class="product-compatibility">Granta FL</div>
+                    <div class="product-price">5 374 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Бампер задний')">В корзину</button>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 product-item" data-category="body">
+                <div class="product-card">
+                    <div class="product-name">Фара передняя правая</div>
+                    <div class="product-article">Артикул: 8460018775</div>
+                    <div class="product-compatibility">Granta под гидрокорректор</div>
+                    <div class="product-price">12 528 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Фара правая')">В корзину</button>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 product-item" data-category="body">
+                <div class="product-card">
+                    <div class="product-name">Фара передняя левая</div>
+                    <div class="product-article">Артикул: 8460018776</div>
+                    <div class="product-compatibility">Granta под гидрокорректор</div>
+                    <div class="product-price">12 528 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Фара левая')">В корзину</button>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 product-item" data-category="body">
+                <div class="product-card">
+                    <div class="product-name">Бампер задний Vesta Cross</div>
+                    <div class="product-article">Артикул: 8450111476</div>
+                    <div class="product-compatibility">Vesta Cross, SW Cross</div>
+                    <div class="product-price">7 890 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Бампер Vesta Cross')">В корзину</button>
+                </div>
+            </div>
+            <!-- Электрика -->
+            <div class="col-md-6 col-lg-4 product-item" data-category="electric">
+                <div class="product-card">
+                    <div class="product-name">Стартер</div>
+                    <div class="product-article">Артикул: 219013708010</div>
+                    <div class="product-compatibility">Granta 16V</div>
+                    <div class="product-price">8 900 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Стартер')">В корзину</button>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 product-item" data-category="electric">
+                <div class="product-card">
+                    <div class="product-name">Генератор 115А</div>
+                    <div class="product-article">Артикул: 2170-3701010</div>
+                    <div class="product-compatibility">Vesta, Granta</div>
+                    <div class="product-price">12 400 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Генератор')">В корзину</button>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 product-item" data-category="electric">
+                <div class="product-card">
+                    <div class="product-name">Аккумулятор 60Ah</div>
+                    <div class="product-article">Артикул: VARTA-D59</div>
+                    <div class="product-compatibility">Все модели</div>
+                    <div class="product-price">4 890 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Аккумулятор')">В корзину</button>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 product-item" data-category="electric">
+                <div class="product-card">
+                    <div class="product-name">Противотуманные фары (пара)</div>
+                    <div class="product-article">Артикул: ТЮНАВТО-1031</div>
+                    <div class="product-compatibility">Vesta, XRAY, Granta FL</div>
+                    <div class="product-price">1 190 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Противотуманки')">В корзину</button>
+                </div>
+            </div>
+            <!-- Расходные материалы -->
+            <div class="col-md-6 col-lg-4 product-item" data-category="fluids">
+                <div class="product-card">
+                    <div class="product-name">Антифриз Lada G12, 1л</div>
+                    <div class="product-article">Артикул: 88888200001082</div>
+                    <div class="product-compatibility">Все модели LADA</div>
+                    <div class="product-price">302 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Антифриз')">В корзину</button>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 product-item" data-category="fluids">
+                <div class="product-card">
+                    <div class="product-name">Масло моторное 5W-40, 4л</div>
+                    <div class="product-article">Артикул: ROSNEFT-5W40</div>
+                    <div class="product-compatibility">Все модели</div>
+                    <div class="product-price">1 890 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Масло моторное')">В корзину</button>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 product-item" data-category="fluids">
+                <div class="product-card">
+                    <div class="product-name">Фильтр салона</div>
+                    <div class="product-article">Артикул: 11180812201008</div>
+                    <div class="product-compatibility">Granta II 2018-2025</div>
+                    <div class="product-price">345 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Фильтр салона')">В корзину</button>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 product-item" data-category="fluids">
+                <div class="product-card">
+                    <div class="product-name">Промывка двигателя Lavr, 450мл</div>
+                    <div class="product-article">Артикул: LN1003L</div>
+                    <div class="product-compatibility">Универсальная</div>
+                    <div class="product-price">882 ₽</div>
+                    <button class="btn-cart" onclick="addToCart('Промывка двигателя')">В корзину</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>LADA Parts</h5>
+                    <p class="text-muted">Интернет-магазин автозапчастей для всех моделей LADA</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Контакты</h5>
+                    <p class="mb-1"><i class="bi bi-telephone-fill me-2"></i>+7 (495) 123-45-67</p>
+                    <p class="mb-1"><i class="bi bi-envelope-fill me-2"></i>info@ladaparts.ru</p>
+                    <p><i class="bi bi-geo-alt-fill me-2"></i>г. Москва, ул. Автозаводская, д. 23А</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Режим работы</h5>
+                    <p class="mb-1">Пн-Пт: 9:00 - 18:00</p>
+                    <p class="mb-1">Сб: 10:00 - 16:00</p>
+                    <p>Вс: выходной</p>
+                </div>
+            </div>
+            <hr class="my-4" style="opacity:0.1">
+            <div class="text-center text-muted">
+                <p>&copy; 2024 LADA Parts. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Фильтрация товаров по категориям
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const productItems = document.querySelectorAll('.product-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Убираем active со всех кнопок
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // Добавляем active к нажатой кнопке
+                btn.classList.add('active');
+
+                const category = btn.getAttribute('data-category');
+
+                productItems.forEach(item => {
+                    if (category === 'all' || item.getAttribute('data-category') === category) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Функция добавления в корзину
+        function addToCart(productName) {
+            alert('Товар "' + productName + '" добавлен в корзину!');
+        }
+    </script>
+</body>
+</html>
